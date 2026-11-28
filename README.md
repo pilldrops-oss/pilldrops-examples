@@ -34,6 +34,7 @@ pick up automatically — no env var needed.
 | 06 | [Evals at scale](06-evals-at-scale/) | Fan out one sandbox per rollout — clean state every time | `python main.py` |
 | 07 | [MCP for agents](07-mcp-for-agents/) | Let Claude / Cursor drive sandboxes directly — one line | README |
 | 08 | [CLI tour](08-cli-tour/) | The whole journey from the terminal: create → exec → preview → history | `bash tour.sh` |
+| 09 | [Agent chat](09-agent-chat/) | Your own chat app for a coding agent: chats it remembers, replies streamed live | `node server.mjs` |
 
 ## The 30-second version
 
