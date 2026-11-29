@@ -31,8 +31,7 @@ trap cleanup EXIT
 say "start a private service on 127.0.0.1:8099 (nothing outside this machine can reach it)"
 python3 inventory.py > "$LOGS/app.log" 2>&1 &
 APP_PID=$!
-sleep 1
-curl -s http://127.0.0.1:8099/items; echo
+for _ in $(seq 20); do curl -sf http://127.0.0.1:8099/items && break; sleep 0.5; done; echo
 
 say "create a connector and run it here; it only connects out, no port is opened"
 pilldrops connector create "$NAME"
