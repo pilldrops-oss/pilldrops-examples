@@ -6,7 +6,7 @@ the same clean template, and usage is metered per second, so 100 short boxes
 use about what 1 long one does.
 
 ```bash
-export PILLDROPS_API_KEY=sfc_...
+export PILLDROPS_API_KEY=sf_live_...
 python main.py
 ```
 

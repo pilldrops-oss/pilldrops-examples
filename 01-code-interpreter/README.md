@@ -5,7 +5,7 @@ PillDrops runs it in an isolated microVM, you pull the chart back out. Nothing
 the model writes ever touches your servers.
 
 ```bash
-export PILLDROPS_API_KEY=sfc_...
+export PILLDROPS_API_KEY=sf_live_...
 python main.py
 ```
 

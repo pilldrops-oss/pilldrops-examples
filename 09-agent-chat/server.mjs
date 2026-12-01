@@ -1,7 +1,7 @@
 // Agent chat: your own chat app for a coding agent, in one small server.
 // The server holds the API key; the browser only talks to this server.
 //
-//   export PILLDROPS_API_KEY=sfc_...
+//   export PILLDROPS_API_KEY=sf_live_...
 //   npm install @pilldrops/sdk
 //   node server.mjs                      # creates a claude sandbox
 //   SANDBOX_ID=sb-... node server.mjs    # reuses one, chats included

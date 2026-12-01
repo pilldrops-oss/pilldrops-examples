@@ -11,7 +11,7 @@ Anthropic key in the dashboard's Vault as `ANTHROPIC_API_KEY` first; the
 sandbox gets it by name, so it never passes through this app.
 
 ```bash
-export PILLDROPS_API_KEY=sfc_...
+export PILLDROPS_API_KEY=sf_live_...
 npm install @pilldrops/sdk          # 1.4.0 or later
 node server.mjs                     # prints the sandbox id it created
 # open http://localhost:3000
