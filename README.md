@@ -44,6 +44,7 @@ Examples marked "hosted only" need templates that run on pilldrops.com.
 | 12 | [Android agent](12-android-agent/) | Claude operates a cloud Android phone from screenshots, then adb checks the result (hosted only) | Python SDK + Anthropic key | `python main.py` |
 | 13 | [Computer use](13-computer-use/) | Claude drives a Linux desktop with Anthropic's computer toolset and xdotool | Python SDK + Anthropic key | `python main.py` |
 | 14 | [browser-use](14-browser-use/) | browser-use runs locally and drives the sandbox's Chromium over CDP | Python SDK + browser-use + Anthropic key | `python main.py` |
+| 15 | [Agent frameworks](15-agent-frameworks/) | A sandboxed `run_python` tool for the Vercel AI SDK, OpenAI Agents SDK and smolagents | Python or JS SDK + the framework + Anthropic key | `node ai_sdk.mjs` |
 
 ## The 30-second version
 
