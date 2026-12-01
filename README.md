@@ -41,6 +41,9 @@ pick up automatically — no env var needed.
 | 09 | [Agent chat](09-agent-chat/) | Your own chat app for a coding agent: chats it remembers, replies streamed live (hosted only) | `node server.mjs` |
 | 10 | [Private networking](10-private-networking/) | Reach a service on your own network from a sandbox, through a connector, and revoke it | `bash demo.sh` |
 | 11 | [Android + Appium](11-android-appium/) | Run an Appium test on cloud Android 14 emulators, two at once (hosted only) | `python main.py` |
+| 12 | [Android agent](12-android-agent/) | Claude operates a cloud Android phone from screenshots, then adb checks the result (hosted only) | `python main.py` |
+| 13 | [Computer use](13-computer-use/) | Claude drives a Linux desktop with Anthropic's computer toolset and xdotool | `python main.py` |
+| 14 | [browser-use](14-browser-use/) | browser-use runs locally and drives the sandbox's Chromium over CDP | `python main.py` |
 
 ## The 30-second version
 
