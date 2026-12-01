@@ -46,6 +46,7 @@ Examples marked "hosted only" need templates that run on pilldrops.com.
 | 14 | [browser-use](14-browser-use/) | browser-use runs locally and drives the sandbox's Chromium over CDP | Python SDK + browser-use + Anthropic key | `python main.py` |
 | 15 | [Agent frameworks](15-agent-frameworks/) | A sandboxed `run_python` tool for the Vercel AI SDK, OpenAI Agents SDK and smolagents | Python or JS SDK + the framework + Anthropic key | `node ai_sdk.mjs` |
 | 16 | [Prompt to live app](16-prompt-to-app/) | Claude writes a React app, Vite serves it on a public URL, and each prompt updates the open page live | JS SDK + Anthropic key | `node main.mjs "..."` |
+| 17 | [Thread workspace](17-thread-workspace/) | A chat agent's files, packages and processes survive between messages: one sandbox per thread, paused in between | Python SDK + Anthropic key | `python main.py --thread demo "..."` |
 
 ## The 30-second version
 
