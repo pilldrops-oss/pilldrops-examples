@@ -40,6 +40,7 @@ pick up automatically — no env var needed.
 | 08 | [CLI tour](08-cli-tour/) | The whole journey from the terminal: create → exec → preview → history | `bash tour.sh` |
 | 09 | [Agent chat](09-agent-chat/) | Your own chat app for a coding agent: chats it remembers, replies streamed live (hosted only) | `node server.mjs` |
 | 10 | [Private networking](10-private-networking/) | Reach a service on your own network from a sandbox, through a connector, and revoke it | `bash demo.sh` |
+| 11 | [Android + Appium](11-android-appium/) | Run an Appium test on cloud Android 14 emulators, two at once (hosted only) | `python main.py` |
 
 ## The 30-second version
 
