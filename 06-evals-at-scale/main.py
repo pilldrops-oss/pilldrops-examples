@@ -32,6 +32,8 @@ def rollout(seed: int) -> float:
 with ThreadPoolExecutor(WORKERS) as ex:
     scores = list(ex.map(rollout, range(ROLLOUTS)))
 
+for seed, score in enumerate(scores):
+    print(f"seed {seed}: {score:.4f}")
 print(f"rollouts: {len(scores)}")
 print(f"mean score: {sum(scores) / len(scores):.4f}")
 print("per-run usage: `pilldrops history` or the dashboard History page")

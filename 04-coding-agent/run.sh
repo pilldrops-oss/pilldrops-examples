@@ -44,7 +44,8 @@ echo "── task: $TASK"
 # ── sandbox ──────────────────────────────────────────────────────────────────
 # IS_SANDBOX=1 lets Claude Code use --dangerously-skip-permissions as root —
 # true here by construction: the box is a disposable microVM.
-ENV_ARGS=(--env "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY" --env "IS_SANDBOX=1")
+# The task travels as an env var, so quotes and apostrophes in it are safe.
+ENV_ARGS=(--env "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY" --env "IS_SANDBOX=1" --env "TASK=$TASK")
 if [ -n "$ANTHROPIC_BASE_URL" ]; then
   # gateways want Bearer; direct api.anthropic.com uses x-api-key. Send both.
   ENV_ARGS+=(--env "ANTHROPIC_BASE_URL=$ANTHROPIC_BASE_URL"
@@ -60,14 +61,14 @@ echo "   $ID"
 trap 'echo; echo "── cleanup"; pilldrops sandbox rm "$ID" --confirm >/dev/null 2>&1 && echo "destroyed $ID" || echo "could not delete $ID; run: pilldrops sandbox rm $ID --confirm"' EXIT
 
 echo "── cloning"
-pilldrops exec "$ID" --timeout 120 -- git clone --depth 1 "$REPO" /root/work
+pilldrops exec "$ID" --timeout 90 -- git clone --depth 1 "$REPO" /root/work
 pilldrops exec "$ID" -- sh -c 'cd /root/work && git config user.email agent@example.com && git config user.name agent'
 
-# --detach is essential: a blocking exec dies at the control plane's ~150s
-# node-request timeout, and real agent runs take minutes.
+# --detach is essential: a request through pilldrops.com is cut off after about
+# 100 s, and real agent runs take minutes.
 echo "── starting the agent (detached)"
 pilldrops exec "$ID" --detach -- sh -c \
-  "cd /root/work && claude --dangerously-skip-permissions -p '$TASK' > /root/agent.log 2>&1; echo \$? > /root/agent.done"
+  'cd /root/work && claude --dangerously-skip-permissions -p "$TASK" > /root/agent.log 2>&1; echo $? > /root/agent.done'
 
 echo "── waiting (polling; up to ${WAIT_SECS}s)"
 START=$(date +%s)
@@ -90,6 +91,12 @@ pilldrops exec "$ID" -- sh -c 'cd /root/work && git status --short && echo "--- 
 
 echo
 echo "── pulling the result back to ./repo-fixed"
-rm -rf ./repo-fixed
-pilldrops cp -r "$ID:work" ./repo-fixed >/dev/null 2>&1 || echo "   (download skipped)"
-[ -d ./repo-fixed ] && echo "   ls: $(ls ./repo-fixed | tr '\n' ' ')"
+# cp -r puts the folder inside the destination, so download to a scratch dir first.
+TMP=$(mktemp -d)
+if pilldrops cp -r "$ID:work" "$TMP" >/dev/null; then
+  rm -rf ./repo-fixed && mv "$TMP/work" ./repo-fixed
+  echo "   ls: $(ls ./repo-fixed | tr '\n' ' ')"
+else
+  echo "   !! download failed (see the error above)"
+fi
+rm -rf "$TMP"

@@ -8,7 +8,7 @@ while they hold a grant, and every connection is logged.
 
 ```bash
 npm install -g @pilldrops/cli
-pilldrops login --api-url http://localhost:8080 --key "$PILLDROPS_API_KEY"
+pilldrops login --key sf_live_...         # from pilldrops.com/dashboard; self-hosted: add --api-url
 bash demo.sh
 ```
 

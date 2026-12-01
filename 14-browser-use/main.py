@@ -5,7 +5,7 @@ your machine and every run starts from a clean browser.
 
     export PILLDROPS_API_KEY=sf_live_...
     export ANTHROPIC_API_KEY=sk-ant-...
-    pip install pilldrops browser-use
+    pip install "pilldrops>=1.5.3" browser-use==1.0.9
     python main.py "Go to https://news.ycombinator.com and return the titles of the top 3 stories."
 """
 import asyncio
