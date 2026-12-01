@@ -67,6 +67,18 @@ with Sandbox.create(template="python-3.11") as sb:
   [CLI](https://github.com/pilldrops-oss/pilldrops-cli)
 - [The engine](https://github.com/pilldrops-oss/pilldrops): run your own server
 
+## Contributing
+
+Adding an example? Follow the existing pattern:
+
+1. Create a folder named `NN-short-slug/` (next number, kebab-case).
+2. Add a `README.md` with the setup steps, the exact run command, and the
+   expected output so a reader can tell when it worked.
+3. Add a row to the [Examples](#examples) table: number, linked title, what it
+   shows, what it needs, and the run command.
+
+Keep examples self-contained and runnable from their own folder.
+
 ## License
 
 MIT — use these however you like.
