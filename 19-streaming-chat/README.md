@@ -7,18 +7,17 @@ program ends.
 
 ```bash
 export PILLDROPS_API_KEY=sf_live_... ANTHROPIC_API_KEY=sk-ant-...
-npm install @pilldrops/sdk@1.5.2 @anthropic-ai/sdk@1.15.0
+npm install @pilldrops/sdk@1.6.0 @anthropic-ai/sdk@1.15.0
 node server.mjs
 # open http://localhost:3000
 ```
 
-`server.mjs` is the whole backend: about 120 lines with no framework. `index.html` is the page.
+`server.mjs` is the whole backend: about 100 lines with no framework. `index.html` is the page.
 Both stream with Server-Sent Events:
 
 - Claude's text comes from `anthropic.messages.stream()`.
-- Code output comes from the sandbox's streaming exec endpoint, `POST /v1/sandboxes/{id}/exec/stream`,
-  which sends `stdout`, `stderr` and `exit` frames as the program runs. The SDKs do not wrap it
-  yet, so the server calls it with `fetch`.
+- Code output comes from `sb.runStream()`, which calls `onStdout` and `onStderr` as the program
+  prints.
 
 Measured on pilldrops.com on 2026-12-01 with "Estimate pi with 10 batches of 2 million random
 points, printing each estimate":
