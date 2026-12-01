@@ -13,7 +13,7 @@ say "create a sandbox (warm pool: ~1s to running)"
 ID=$(pilldrops --json sandbox create --template python-3.11 \
      | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 echo "$ID"
-trap 'echo; echo "── cleanup"; pilldrops sandbox rm "$ID" >/dev/null 2>&1 && echo "destroyed $ID"' EXIT
+trap 'echo; echo "── cleanup"; pilldrops sandbox rm "$ID" --confirm >/dev/null 2>&1 && echo "destroyed $ID" || echo "could not delete $ID; run: pilldrops sandbox rm $ID --confirm"' EXIT
 
 say "run code inside it"
 pilldrops exec "$ID" -- python -c 'print("2 + 2 =", 2 + 2)'

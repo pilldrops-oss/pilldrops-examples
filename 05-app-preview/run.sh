@@ -34,7 +34,7 @@ for _ in $(seq 20); do
     echo "   LIVE → $URL"
     echo "   (open it in a browser, or share the link)"
     echo
-    echo "Tear it down when you're done:  pilldrops sandbox rm $ID"
+    echo "Tear it down when you're done:  pilldrops sandbox rm $ID --confirm"
     exit 0
   fi
   sleep 3
