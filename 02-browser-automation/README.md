@@ -6,7 +6,7 @@ script, run it, read the result. Works the same when the script is written by
 a model instead of committed to disk.
 
 ```bash
-export PILLDROPS_API_KEY=sfc_...
+export PILLDROPS_API_KEY=sf_live_...
 npm install @pilldrops/sdk
 node index.mjs
 ```

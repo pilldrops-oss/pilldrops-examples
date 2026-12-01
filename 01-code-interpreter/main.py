@@ -3,7 +3,7 @@
 The code-interpreter-v1 template ships Python 3.11 with pandas, numpy, and
 matplotlib preinstalled — nothing to install at runtime.
 
-    export PILLDROPS_API_KEY=sfc_...   (or `pilldrops login` once)
+    export PILLDROPS_API_KEY=sf_live_...   (or `pilldrops login` once)
     python main.py
 """
 from pilldrops import Sandbox

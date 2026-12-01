@@ -91,5 +91,5 @@ pilldrops exec "$ID" -- sh -c 'cd /root/work && git status --short && echo "--- 
 echo
 echo "── pulling the result back to ./repo-fixed"
 rm -rf ./repo-fixed
-pilldrops cp "$ID:/root/work" ./repo-fixed >/dev/null 2>&1 || echo "   (download skipped)"
+pilldrops cp -r "$ID:work" ./repo-fixed >/dev/null 2>&1 || echo "   (download skipped)"
 [ -d ./repo-fixed ] && echo "   ls: $(ls ./repo-fixed | tr '\n' ' ')"

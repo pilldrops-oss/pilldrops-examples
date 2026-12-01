@@ -2,7 +2,7 @@
 // The `playwright` template has Chromium pre-baked — no 300 MB download,
 // the browser is just there.
 //
-//   export PILLDROPS_API_KEY=sfc_...
+//   export PILLDROPS_API_KEY=sf_live_...
 //   npm install @pilldrops/sdk
 //   node index.mjs
 import { Sandbox } from '@pilldrops/sdk'

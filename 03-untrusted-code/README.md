@@ -7,7 +7,7 @@ enforced server-side, so a hostile payload can burn its own box and nothing
 else.
 
 ```bash
-export PILLDROPS_API_KEY=sfc_...
+export PILLDROPS_API_KEY=sf_live_...
 python main.py
 ```
 

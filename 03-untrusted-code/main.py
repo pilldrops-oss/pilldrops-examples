@@ -3,7 +3,7 @@
 Caps are enforced server-side (vCPU, memory, wall-clock). The context manager
 destroys the sandbox on exit — nothing to clean up, nothing left behind.
 
-    export PILLDROPS_API_KEY=sfc_...
+    export PILLDROPS_API_KEY=sf_live_...
     python main.py
 """
 from pilldrops import Sandbox

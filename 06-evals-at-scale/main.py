@@ -4,7 +4,7 @@ No leaked files, no poisoned environment between runs: each rollout gets a
 fresh microVM and throws it away. PillDrops is stress-tested at 1000
 concurrent sandboxes; `pilldrops history` shows each run's duration and usage.
 
-    export PILLDROPS_API_KEY=sfc_...
+    export PILLDROPS_API_KEY=sf_live_...
     python main.py
 """
 from concurrent.futures import ThreadPoolExecutor
