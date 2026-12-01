@@ -8,7 +8,6 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 
 const PORT = Number(process.env.PORT || 3000)
-const API = process.env.PILLDROPS_API_URL || 'https://pilldrops.com'
 const MODEL = 'claude-opus-5-5'
 const SYSTEM = 'You can run Python 3 in a Linux sandbox with the run_python tool; numpy, pandas and ' +
   'matplotlib are installed. Use it whenever an answer needs computing. Print progress for long jobs. ' +
@@ -26,38 +25,16 @@ const anthropic = new Anthropic()
 const sb = await Sandbox.create({ template: 'code-interpreter', timeout: 3600 })
 const messages = []
 
-// Runs code in the sandbox through the streaming exec endpoint, calling onOutput with each
-// chunk of stdout or stderr as it arrives. Resolves with the full output and exit code.
+// Runs code in the sandbox, calling onOutput with each chunk of stdout or stderr as it is printed.
 async function runPython(code, onOutput) {
   const file = `cell_${Date.now()}.py`
   await sb.writeFile(file, code)
-  const res = await fetch(`${API}/v1/sandboxes/${sb.id}/exec/stream`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.PILLDROPS_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ cmd: `python3 -u ${file}`, timeout: 300 }),
+  const r = await sb.runStream(`python3 -u ${file}`, {
+    timeout: 300,
+    onStdout: (data) => onOutput('stdout', data),
+    onStderr: (data) => onOutput('stderr', data),
   })
-  if (!res.ok) throw new Error(`exec/stream: ${res.status} ${await res.text()}`)
-  let output = ''
-  let exitCode = -1
-  let buffered = ''
-  for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
-    buffered += chunk
-    const events = buffered.split('\n\n')
-    buffered = events.pop()
-    for (const event of events) {
-      if (!event.startsWith('data: ')) continue
-      const frame = JSON.parse(event.slice(6))
-      if (frame.type === 'stdout' || frame.type === 'stderr') {
-        output += frame.data
-        onOutput(frame.type, frame.data)
-      } else if (frame.type === 'exit') {
-        exitCode = frame.code
-      } else if (frame.type === 'error') {
-        throw new Error(frame.error)
-      }
-    }
-  }
-  return { output, exitCode }
+  return { output: r.stdout + r.stderr, exitCode: r.exitCode }
 }
 
 // One user message: streams Claude's turns and every tool run to send() until Claude stops.

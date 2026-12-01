@@ -56,17 +56,6 @@ async function writeApp(request, current) {
   return text.replace(/^\s*```\w*\n/, '').replace(/\n```\s*$/, '\n')
 }
 
-// Previews need a token unless made public; this one is meant to be opened in a browser.
-async function makePublic(id) {
-  const api = process.env.PILLDROPS_API_URL || 'https://pilldrops.com'
-  const res = await fetch(`${api}/v1/sandboxes/${id}/preview-access`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.PILLDROPS_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ public: true }),
-  })
-  if (!res.ok) throw new Error(`preview-access: ${res.status} ${await res.text()}`)
-}
-
 async function waitUntilServing(url) {
   for (let i = 0; i < 60; i++) {
     const res = await fetch(url).catch(() => null)
@@ -76,13 +65,13 @@ async function waitUntilServing(url) {
   throw new Error(`${url} did not start serving within a minute`)
 }
 
-const sb = await Sandbox.create({ template: 'node', timeout: 1800 })
+// public: the preview opens without a token, since it is meant to be opened in a browser.
+const sb = await Sandbox.create({ template: 'node', timeout: 1800, public: true })
 try {
   for (const [path, content] of Object.entries(project)) await sb.writeFile(`app/${path}`, content)
   const install = await sb.run('cd app && npm install --no-audit --no-fund', undefined, 300)
   if (install.exitCode !== 0) throw new Error(`npm install failed:\n${install.stderr}`)
   await sb.run('cd app && (nohup npm run dev > vite.log 2>&1 &)')
-  await makePublic(sb.id)
   const url = sb.host(PORT)
   await waitUntilServing(url)
   console.log(`Live at ${url}  (open it now; it updates as each change lands)`)
