@@ -8,7 +8,7 @@ clean browser.
 ```bash
 export PILLDROPS_API_KEY=sf_live_...
 export ANTHROPIC_API_KEY=sk-ant-...
-pip install "pilldrops>=1.5.3" browser-use
+pip install "pilldrops>=1.5.3" browser-use==1.0.9   # the version this was tested with
 python main.py
 ```
 

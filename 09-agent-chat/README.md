@@ -12,13 +12,14 @@ sandbox gets it by name, so it never passes through this app.
 
 ```bash
 export PILLDROPS_API_KEY=sf_live_...
-npm install @pilldrops/sdk          # 1.4.0 or later
+npm install @pilldrops/sdk
 node server.mjs                     # prints the sandbox id it created
 # open http://localhost:3000
 ```
 
 Run `SANDBOX_ID=sb-... node server.mjs` next time to reuse that sandbox and
-its chats. An idle sandbox goes on standby and wakes on the next message.
+its chats. When you are done with it, delete it with
+`pilldrops sandbox rm sb-... --confirm` or from the dashboard. An idle sandbox goes on standby and wakes on the next message.
 `TEMPLATE=codex` picks another agent; it needs its own key in the vault.
 
 ## How it works

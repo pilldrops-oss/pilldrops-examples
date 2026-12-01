@@ -6,10 +6,14 @@ matplotlib preinstalled — nothing to install at runtime.
     export PILLDROPS_API_KEY=sf_live_...   (or `pilldrops login` once)
     python main.py
 """
+from pathlib import Path
+
 from pilldrops import Sandbox
 
+HERE = Path(__file__).parent
+
 # In a real app this string comes from your LLM ("write pandas code that…").
-# Paths are relative to the sandbox workspace (commands run in /workspace).
+# Paths are relative to the sandbox home (commands run in /root).
 ANALYSIS = """
 import pandas as pd
 import matplotlib
@@ -28,12 +32,12 @@ print("chart saved")
 
 with Sandbox.create(template="code-interpreter-v1", timeout=600) as sb:
     sb.run("mkdir -p out").check()
-    sb.upload("./sales.csv", "data/sales.csv")
+    sb.upload(str(HERE / "sales.csv"), "data/sales.csv")
 
     r = sb.run(f"python - <<'EOF'\n{ANALYSIS}\nEOF", timeout=120)
     print(r.stdout)
     if not r.ok:
         raise SystemExit(f"analysis failed:\n{r.stderr}")
 
-    sb.download("out", "./results")
-    print("→ ./results/chart.png")
+    sb.download("out", str(HERE / "results"))
+    print(f"→ {HERE / 'results' / 'chart.png'}")

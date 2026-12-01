@@ -1,4 +1,4 @@
-"""Untrusted code: run user-submitted code behind a hardware boundary.
+"""Untrusted code: run user-submitted code in an isolated sandbox.
 
 Caps are enforced server-side (vCPU, memory, wall-clock). The context manager
 destroys the sandbox on exit — nothing to clean up, nothing left behind.
@@ -16,7 +16,6 @@ print("sum of squares:", total)
 
 with Sandbox.create(template="python-3.11",
                     vcpu=1, mem_mb=1024, timeout=60) as sb:
-    sb.run("mkdir -p /work").check()
     r = sb.run(f"python - <<'EOF'\n{USER_SUBMITTED}\nEOF", timeout=30)
 
     if r.ok:
@@ -25,4 +24,4 @@ with Sandbox.create(template="python-3.11",
     else:
         print(f"verdict: FAILED (exit {r.exit_code})")
         print(r.stderr)
-# sandbox destroyed here — the microVM and everything in it is gone
+# sandbox destroyed here, and everything in it is gone

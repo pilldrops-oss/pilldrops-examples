@@ -8,9 +8,10 @@
 #      so give your app its own port.)
 #
 #   npm install -g @pilldrops/cli                      # once
-#   pilldrops login --api-url <your server> --key <key> # once
+#   pilldrops login --key sf_live_...                    # once; self-hosted: add --api-url <your server>
 #   bash run.sh
 set -euo pipefail
+cd "$(dirname "$0")"
 
 PORT=3000
 
@@ -40,6 +41,7 @@ for _ in $(seq 20); do
   sleep 3
 done
 
-echo "!! never served — logs:"
-pilldrops exec "$ID" -- cat /root/app.log || true
+echo "!! never served. Server log:"
+pilldrops exec "$ID" -- sh -c 'tail -40 /root/.sandboxd/app.log 2>/dev/null || echo "(no log)"' || true
+pilldrops sandbox rm "$ID" --confirm >/dev/null && echo "deleted $ID"
 exit 1

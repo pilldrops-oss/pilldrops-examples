@@ -5,8 +5,25 @@ wrote. Give them a real computer that isn't yours: clone the repo into a
 sandbox, let the agent work with a long timeout, pull the result back, and
 review the diff before anything merges.
 
+Hosted only: the `claude` template runs on pilldrops.com.
+
 ```bash
+npm install -g @pilldrops/cli
+pilldrops login --key sf_live_...         # from pilldrops.com/dashboard
+export ANTHROPIC_API_KEY=sk-ant-...
 bash run.sh
+```
+
+Expected output, measured on pilldrops.com on 2026-12-01 (about 30 s):
+
+```
+── starting the agent (detached)
+   agent finished after 21s (exit 0)
+── what changed in the repo
+?? CONTRIBUTING.md
+── pulling the result back to ./repo-fixed
+   ls: CONTRIBUTING.md README
+destroyed sb-...
 ```
 
 Point it anywhere:
@@ -39,4 +56,4 @@ is the entire reason to run agents this way.
 
 Other agent templates: `codex`, `opencode`, `amp`.
 
-Full guide: `/guides/coding-agents` on your PillDrops server
+Full guide: [pilldrops.com/guides/coding-agents](https://pilldrops.com/guides/coding-agents)

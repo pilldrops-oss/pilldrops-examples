@@ -65,6 +65,9 @@ with Sandbox.create(template="desktop", timeout=900) as sb:
             messages=messages,
         )
         messages.append({"role": "assistant", "content": response.content})
+        if response.stop_reason in ("refusal", "max_tokens"):
+            print(f"stopped: {response.stop_reason}")
+            break
         calls = [b for b in response.content if b.type == "tool_use"]
         if not calls:
             print("\n".join(b.text for b in response.content if b.type == "text"))

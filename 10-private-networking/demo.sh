@@ -3,7 +3,7 @@
 # connector, and loses it again when the grant is revoked.
 #
 #   npm install -g @pilldrops/cli                      # once
-#   pilldrops login --api-url <your server> --key <key> # once
+#   pilldrops login --key sf_live_...                    # once; self-hosted: add --api-url <your server>
 #   bash demo.sh
 set -euo pipefail
 cd "$(dirname "$0")"

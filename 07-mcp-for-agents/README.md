@@ -1,19 +1,21 @@
 # 07 — MCP: let your agent drive sandboxes itself
 
-No SDK, no code. One line connects Claude (or Cursor, or any MCP client) to
-your PillDrops server — then you just ask for things.
+No SDK, no code. One line connects Claude Code (or Cursor, or any MCP client)
+to PillDrops, then you just ask for things.
 
 ## Connect
 
 ```bash
-# Remote: the control plane serves MCP at /mcp; no install
-claude mcp add --transport http pilldrops https://<your server>/mcp \
+# Hosted: nothing to install
+claude mcp add --transport http pilldrops https://pilldrops.com/mcp \
   --header "Authorization: Bearer $PILLDROPS_API_KEY"
 
-# Or local over stdio via the CLI
+# Or over stdio through the CLI, which keeps the key in its own login
 npm install -g @pilldrops/cli
-pilldrops login --api-url <your server> --key <key>
+pilldrops login --key sf_live_...
 claude mcp add pilldrops -- pilldrops mcp
+
+# Self-hosted: use https://<your server>/mcp, or add --api-url to the login
 ```
 
 ## Then just ask, in plain language
@@ -28,7 +30,9 @@ claude mcp add pilldrops -- pilldrops mcp
 
 > "Show me the logs from the last sandbox and destroy it."
 
-The server exposes the full toolkit: create / pause / resume / destroy
+Verified on 2026-12-01: an MCP client lists 89 tools, creates a sandbox, runs
+Python in it and deletes it, in about 5 seconds. The server exposes the full
+toolkit: create / pause / resume / destroy
 sandboxes, run commands, read & write files, start servers with public
 preview URLs, logs, metrics, and usage.
 
