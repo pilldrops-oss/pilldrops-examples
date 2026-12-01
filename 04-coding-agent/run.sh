@@ -57,7 +57,7 @@ ID=$(pilldrops --json sandbox create --template claude --vcpu 2 --mem 2048 \
       --timeout 3600 "${ENV_ARGS[@]}" \
      | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 echo "   $ID"
-trap 'echo; echo "── cleanup"; pilldrops sandbox rm "$ID" >/dev/null 2>&1 && echo "destroyed $ID"' EXIT
+trap 'echo; echo "── cleanup"; pilldrops sandbox rm "$ID" --confirm >/dev/null 2>&1 && echo "destroyed $ID" || echo "could not delete $ID; run: pilldrops sandbox rm $ID --confirm"' EXIT
 
 echo "── cloning"
 pilldrops exec "$ID" --timeout 120 -- git clone --depth 1 "$REPO" /root/work
