@@ -48,6 +48,7 @@ Examples marked "hosted only" need templates that run on pilldrops.com.
 | 16 | [Prompt to live app](16-prompt-to-app/) | Claude writes a React app, Vite serves it on a public URL, and each prompt updates the open page live | JS SDK + Anthropic key | `node main.mjs "..."` |
 | 17 | [Thread workspace](17-thread-workspace/) | A chat agent's files, packages and processes survive between messages: one sandbox per thread, paused in between | Python SDK + Anthropic key | `python main.py --thread demo "..."` |
 | 18 | [Agent opens a PR](18-agent-pull-request/) | Claude Code clones your repo in a sandbox, does a task, and opens a draft pull request (hosted only) | JS SDK + `ANTHROPIC_API_KEY` and `GIT_TOKEN` in your Vault | `node main.mjs <repo> "<task>"` |
+| 19 | [Streaming code chat](19-streaming-chat/) | A chat page where Claude's reply, its code and the code's live output stream in as they happen | JS SDK + Anthropic key | `node server.mjs` |
 
 ## The 30-second version
 

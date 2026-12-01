@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streaming code chat</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; }
+  .msg { margin: 12px 0; white-space: pre-wrap; }
+  .user { font-weight: 600; }
+  pre { background: #f4f4f5; padding: 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
+  pre.out { background: #18181b; color: #e4e4e7; }
+  .err { color: #f87171; }
+  .exit { color: #71717a; font-size: 13px; }
+  form { display: flex; gap: 8px; position: sticky; bottom: 0; background: #fff; padding: 12px 0; }
+  input { flex: 1; font: inherit; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Streaming code chat</h1>
+<div id="log"></div>
+<form id="form">
+  <input id="input" autocomplete="off" placeholder="Estimate pi with 10 batches of 2 million random points, printing each estimate" aria-label="Message">
+  <button>Send</button>
+</form>
+<script>
+const log = document.getElementById('log')
+const form = document.getElementById('form')
+const input = document.getElementById('input')
+
+function add(tag, className, text = '') {
+  const el = document.createElement(tag)
+  el.className = className
+  el.textContent = text
+  log.append(el)
+  el.scrollIntoView({ block: 'end' })
+  return el
+}
+
+form.onsubmit = async (e) => {
+  e.preventDefault()
+  const message = input.value.trim() || input.placeholder
+  input.value = ''
+  form.querySelector('button').disabled = true
+  add('div', 'msg user', message)
+  let text = null, out = null
+  const res = await fetch('/chat', { method: 'POST', body: JSON.stringify({ message }) })
+  let buffered = ''
+  for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+    buffered += chunk
+    const events = buffered.split('\n\n')
+    buffered = events.pop()
+    for (const event of events) {
+      const ev = JSON.parse(event.slice(6))
+      if (ev.type === 'text') {
+        text ??= add('div', 'msg')
+        text.textContent += ev.delta
+      } else if (ev.type === 'run') {
+        add('pre', 'code', ev.code)
+        out = add('pre', 'out')
+        text = null
+      } else if (ev.type === 'stdout' || ev.type === 'stderr') {
+        const span = document.createElement('span')
+        if (ev.type === 'stderr') span.className = 'err'
+        span.textContent = ev.data
+        out.append(span)
+        out.scrollIntoView({ block: 'end' })
+      } else if (ev.type === 'exit') {
+        add('div', 'exit', `exit code ${ev.code}`)
+      } else if (ev.type === 'error') {
+        add('div', 'msg err', ev.error)
+      }
+    }
+  }
+  form.querySelector('button').disabled = false
+}
+</script>
+</body>
+</html>
