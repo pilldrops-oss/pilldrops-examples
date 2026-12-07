@@ -51,5 +51,9 @@ Pass your own task as the first argument, for example
   lets LiteLLM fall back to `auto`.
 - The OpenAI Agents SDK uploads traces to OpenAI by default; `set_tracing_disabled(True)` turns
   that off when you have no `OPENAI_API_KEY`.
+- To run the whole agent in a sandbox instead of one tool, use a ready-made package from
+  [pilldrops-integrations](https://github.com/pilldrops-oss/pilldrops-integrations):
+  `smolagents-pilldrops` (a `CodeAgent` executor), `openai-agents-pilldrops` (a `SandboxAgent`
+  client) or `langchain-pilldrops` (a Deep Agents backend).
 
 Full guide: [pilldrops.com/guides/code-interpreter](https://pilldrops.com/guides/code-interpreter)
