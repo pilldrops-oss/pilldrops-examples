@@ -32,7 +32,8 @@ checked with adb: PASS, Airplane mode is on
   `input keyevent`. Screenshots come from `adb exec-out screencap`.
 - Mouse-only members (right click, hover, zoom) are switched off in the toolset's `configs`.
 - The screen is 720x1520, and coordinates come back in that space.
-- Change `TASK` and `CHECK` for your own app: install an APK with `adb install`, then describe
-  what to do and how to verify it.
+- Change `TASK` and `CHECK` for your own app: write the APK to `apks/` in the sandbox (it is
+  installed and opened once Android is ready), then describe what to do and how to verify it.
+  Over MCP, the `android_screen`, `android_act` and `android_install` tools do the same without code.
 
 See also [11 — Android + Appium](../11-android-appium/) for scripted tests on the same emulator.

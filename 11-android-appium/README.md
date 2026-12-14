@@ -26,8 +26,9 @@ Measured on pilldrops.com on 2026-12-01. The screen is 720x1520.
   UiAutomator2 driver already running on port 4723 inside the sandbox.
 - The test in `test_settings.py` is plain Appium. It runs inside the sandbox,
   next to the emulator, so the Appium port is never exposed.
-- Swap in your own test: copy your APK and suite in the same way and install the
-  APK with `adb install`.
+- Swap in your own test: copy your suite in the same way and write your APK to
+  `apks/` in the sandbox (`pilldrops cp app.apk <id>:apks/`). It is installed and
+  opened as soon as Android is ready, and `pilldrops/status.json` reports the result.
 
 ## Notes
 
